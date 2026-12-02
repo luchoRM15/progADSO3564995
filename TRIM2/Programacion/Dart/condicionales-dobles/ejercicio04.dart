@@ -1,3 +1,5 @@
+import 'dart:io';
+
 void main(List<String> args) {
   /*
   Una empresa de bienes raíces ofrece casas de interés social, bajo las siguientes condiciones: Si los ingresos del
@@ -8,5 +10,33 @@ void main(List<String> args) {
   pago mensual ingresando el valor de la casa.
   */
 
-  
+  int meses;
+  double ingresos, costoCasa, cuotaInicial, saldoRestante, pagoMensual;
+  String teclado;
+
+  // 2. ENTRADA
+  print("Ingrese los ingresos del comprador");
+  teclado = stdin.readLineSync() ?? "";
+  ingresos = double.parse(teclado);
+
+  print("Ingrese el valor de la casa");
+  teclado = stdin.readLineSync() ?? "";
+  costoCasa = double.parse(teclado);
+
+  // 3. PROCESO
+  if (ingresos >= 800000) {
+    cuotaInicial = costoCasa * 0.15;
+    saldoRestante = costoCasa - cuotaInicial;
+    meses = 10 * 12; 
+    pagoMensual = saldoRestante / meses;
+  } else {
+    cuotaInicial = costoCasa * 0.30;
+    saldoRestante = costoCasa - cuotaInicial;
+    meses = 7 * 12; 
+    pagoMensual = saldoRestante / meses;
+  }
+
+  // 4. SALIDA
+  print("La cuota inicial a pagar es: \$$cuotaInicial");
+  print("El valor de cada pago mensual es: \$$pagoMensual");
 }
